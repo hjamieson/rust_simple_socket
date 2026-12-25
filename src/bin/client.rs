@@ -7,20 +7,21 @@ use simple_socket::parse_nums;
 
 fn main() -> std::io::Result<()> {
     let server = TcpStream::connect("localhost:8080")?;
-    let mut socket = &server;
 
     let mut response = String::new();
     let mut rdr = BufReader::new(&server);
     let stdin = io::stdin();
+    let stdout = io::stdout();
     let mut input = String::new();
 
     rdr.read_line(&mut response)?;
-    println!("srvr: {}", response);
+    (&stdout).write_all(format!("srvr: {}", response).as_bytes())?;
 
     loop {
         response.clear();
         rdr.read_line(&mut response)?;
-        println!("srvr: {}", response);
+        (&stdout).write_all(format!("srvr: {}", response.trim()).as_bytes())?;
+        (&stdout).flush()?;
         input.clear();
         stdin.read_line(&mut input)?;
 
@@ -29,11 +30,11 @@ fn main() -> std::io::Result<()> {
         }
 
         if let Ok(_) = parse_nums(&input) {
-            //eprintln!("nums: {nums:?}");
-            let _ = write!(socket, "{input}");
+            (&server).write_all(input.as_bytes())?;
             response.clear();
-            let _ = rdr.read_line(&mut response)?;
-            println!("srvr: {response}");
+            rdr.read_line(&mut response)?;
+            (&stdout).write_all(format!("srvr: {response}").as_bytes())?;
+            (&stdout).flush()?;
         }
     }
     Ok(())
