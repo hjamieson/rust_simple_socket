@@ -32,12 +32,14 @@ fn handle_client(stream: TcpStream) -> std::io::Result<()> {
                 eprintln!("client disconnected");
                 return Ok(());
             }
-            Ok(n) => {
-                println!("recv({}): {}", n, line);
+            Ok(_) => {
                 let result = parse_input_and_sum(&line);
                 let _ = match result {
                     Ok(n) => write!(out, "{n}\n"),
-                    Err(e) => write!(out, "{}\n", e),
+                    Err(e) => {
+                        eprintln!("bad input: {:?}", e);
+                        write!(out, "{}\n", e)
+                    }
                 };
                 out.flush()?;
             }

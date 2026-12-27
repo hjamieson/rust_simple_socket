@@ -3,7 +3,6 @@ use std::{
     net::TcpStream,
 };
 
-use simple_socket::parse_nums;
 
 fn main() -> std::io::Result<()> {
     let server = TcpStream::connect("localhost:8080")?;
@@ -29,13 +28,11 @@ fn main() -> std::io::Result<()> {
             break;
         }
 
-        if let Ok(_) = parse_nums(&input) {
             (&server).write_all(input.as_bytes())?;
             response.clear();
             rdr.read_line(&mut response)?;
             (&stdout).write_all(format!("srvr: {response}").as_bytes())?;
             (&stdout).flush()?;
-        }
     }
     Ok(())
 }

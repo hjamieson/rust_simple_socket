@@ -6,10 +6,10 @@ fn add_up(nums: &[i32]) -> i32 {
     tot
 }
 
-pub fn parse_nums(input: &str) -> Result<Vec<i32>, &'static str> {
+pub fn parse_nums(input: &str) -> Result<Vec<i32>, String> {
     let mut result = Vec::new();
     if input.is_empty() {
-        return Err("empty input");
+        return Err("empty input".to_string());
     }
 
     let trimmed = input.trim(); // remove trailing \n.
@@ -18,8 +18,7 @@ pub fn parse_nums(input: &str) -> Result<Vec<i32>, &'static str> {
         if s.trim().len() > 0 {
             let value = s.trim().parse::<i32>();
             if value.is_err() {
-                println!("cannot parse {s:?}");
-                return Err("cannot parse input");
+                return Err(format!("cannot parse {s:?}"));
             }
             result.push(value.unwrap());
         }
@@ -28,7 +27,7 @@ pub fn parse_nums(input: &str) -> Result<Vec<i32>, &'static str> {
 }
 
 pub fn parse_input_and_sum(input: &str) -> Result<i32, String> {
-    let numbers = parse_nums(input).map_err(|e| String::from(e))?;
+    let numbers = parse_nums(input)?;
     Ok(add_up(&numbers))
 }
 
