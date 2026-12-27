@@ -56,3 +56,12 @@ fn lib_parse_from_input() {
     assert!(parse_input_and_sum("10 20 ,30").is_ok());
     assert!(parse_input_and_sum("10 2s 30").is_err());
 }
+
+#[test]
+fn lib_test_mut_ref() {
+    let mut v = vec![1, 2, 3];
+    let vr = &mut v;
+    assert_eq!(vr[0], 1);
+    vr.push(4);
+    assert_eq!(v[3], 4);
+}
